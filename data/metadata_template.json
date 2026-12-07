@@ -1,0 +1,50 @@
+{
+  "dataset_version": "v1.0",
+  "plume_definition": "Emissao visivel continua originada de chamine ou fonte localizada; exclui nuvens baixas, neblina difusa e sombras.",
+  "sequences": [
+    {
+      "sequence_id": "seq_001",
+      "location_id": "loc_001",
+      "source_description": "Chamine industrial / fonte documentada",
+      "capture_date": "2026-12-02",
+      "start_time_local": "2026-12-02T14:00:00-03:00",
+      "start_time_utc": "2026-12-02T17:00:00Z",
+      "timezone": "America/Sao_Paulo",
+      "video_path": "data/raw/seq_001.mp4",
+      "latitude": -23.1791,
+      "longitude": -45.8872,
+      "location_uncertainty_m": 15.0,
+      "camera_azimuth_deg": 90.0,
+      "camera_pitch_deg": 10.0,
+      "camera_model": "smartphone_ou_camera",
+      "resolution_wh": [1920, 1080],
+      "fps": 30.0,
+      "capture_conditions": "Ceu parcialmente nublado, iluminacao lateral, vento moderado",
+      "contains_plume": true,
+      "is_hard_negative": false,
+      "calibration_px_per_m": null
+    },
+    {
+      "sequence_id": "seq_neg_001",
+      "location_id": "loc_001",
+      "source_description": "Nuvens baixas e estruturas visuais semelhantes sem pluma",
+      "capture_date": "2026-12-02",
+      "start_time_local": "2026-12-02T14:20:00-03:00",
+      "start_time_utc": "2026-12-02T17:20:00Z",
+      "timezone": "America/Sao_Paulo",
+      "video_path": "data/raw/seq_neg_001.mp4",
+      "latitude": -23.1791,
+      "longitude": -45.8872,
+      "location_uncertainty_m": 15.0,
+      "camera_azimuth_deg": 90.0,
+      "camera_pitch_deg": 10.0,
+      "camera_model": "smartphone_ou_camera",
+      "resolution_wh": [1920, 1080],
+      "fps": 30.0,
+      "capture_conditions": "Ceu nublado, nuvens baixas",
+      "contains_plume": false,
+      "is_hard_negative": true,
+      "calibration_px_per_m": null
+    }
+  ]
+}

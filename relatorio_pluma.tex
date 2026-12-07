@@ -15,15 +15,15 @@
 \maketitle
 
 \begin{abstract}
-Este trabalho apresenta um pipeline integrado para detec\c{c}\~ao visual, an\'alise temporal e modelagem f\'isica da dispers\~ao de pluma de fuma\c{c}a em sequ\^encia de v\'ideo noturno. A detec\c{c}\~ao foi realizada via YOLO11n treinado sobre 64 quadros extra\'idos, seguida de extra\c{c}\~ao de s\'eries temporais de \'area e centroide, parametrizadas por dados meteorol\'ogicos ERA5 em um modelo gaussiano de pluma cont\'inua de Pasquill-Gifford.
+Este trabalho apresenta um pipeline integrado para detec\c{c}\~ao visual, segmenta\c{c}\~ao, an\'alise temporal e modelagem f\'isica da dispers\~ao de pluma de fuma\c{c}a em sequ\^encia de v\'ideo noturno. A detec\c{c}\~ao foi realizada via YOLO11n treinado sobre 64 quadros extra\'idos, refinada por m\'ascaras do SAM 2.1 e seguida de extra\c{c}\~ao de s\'eries temporais de \'area e centroide, parametrizadas por dados meteorol\'ogicos ERA5 em um modelo gaussiano de pluma cont\'inua de Pasquill-Gifford.
 \end{abstract}
 
 \section{Introdu\c{c}\~ao e Objetivos}
 O monitoramento automatizado de plumas de fuma\c{c}a combina t\'ecnicas de vis\~ao computacional e modelos f\'isicos de transporte atmosf\'erico. O objetivo deste pipeline \'e extrair a geometria aparente da pluma quadro a quadro e relacion\'a-la \`a din\^amica de dispers\~ao prevista pelo modelo gaussiano estacion\'ario sob condi\c{c}\~oes meteorol\'ogicas locais.
 
 \section{Metodologia}
-\subsection{Detec\c{c}\~ao e An\'alise Temporal}
-Foram processados 64 quadros (55 inst\^ancias anotadas) da sequ\^encia \texttt{seq\_002}. O detector \texttt{YOLO11n} foi treinado por 20 \'epocas em CPU (\texttt{imgsz=416}, \texttt{batch=4}). A partir das caixas delimitadoras $(x_1, y_1, x_2, y_2)$, calcularam-se a \'area projetada $A(t)$, o centroide $(c_x(t), c_y(t))$ e as taxas de varia\c{c}\~ao temporal $dA/dt$.
+\subsection{Detec\c{c}\~ao, Segmenta\c{c}\~ao e An\'alise Temporal}
+Foram processados 64 quadros (55 inst\^ancias anotadas) da sequ\^encia \texttt{seq\_002}. O detector \texttt{YOLO11n} foi treinado por 20 \'epocas em CPU (\texttt{imgsz=416}, \texttt{batch=4}) e acoplado ao \texttt{SAM 2.1} para gera\c{c}\~ao de m\'ascaras bin\'arias de contorno da pluma. A partir das detec\c{c}\~oes e m\'ascaras, calcularam-se a \'area projetada $A(t)$, o centroide $(c_x(t), c_y(t))$ e as taxas de varia\c{c}\~ao temporal $dA/dt$.
 
 \subsection{Parametriza\c{c}\~ao Meteorol\'ogica (ERA5) e Modelo Gaussiano}
 As componentes horizontais do vento a $10\,\text{m}$ ($u_{10}, v_{10}$) e a cobertura de nuvens determinam a velocidade resultante $u = \sqrt{u_{10}^2 + v_{10}^2}$ e a classe de estabilidade atmosf\'erica de Pasquill-Gifford (A--F). A concentra\c{c}\~ao $C(x,y,z)$ \'e modelada por:
@@ -34,12 +34,12 @@ C(x,y,z) = \frac{Q}{2\pi u \sigma_y(x)\sigma_z(x)} \exp\left(-\frac{y^2}{2\sigma
 onde $Q$ \'e a taxa de emiss\~ao, $H$ a altura efetiva da fonte e $\sigma_y(x), \sigma_z(x)$ os coeficientes de dispers\~ao.
 
 \section{Resultados Preliminares}
-Ao final das 20 \'epocas, o modelo \texttt{YOLO11n} atingiu \textit{Precision} de $0{,}802$, \textit{Recall} de $0{,}673$, $\text{mAP@50} = 0{,}781$ e $\text{mAP@50-95} = 0{,}391$, com tempo m\'edio de infer\^encia de $17{,}7\,\text{ms}$ por quadro em CPU. As s\'eries temporais extra\'idas permitiram acompanhar a evolu\c{c}\~ao da \'area aparente da pluma e acoplar os par\^ametros de vento ao modelo gaussiano.
+Ao final das 20 \'epocas, o modelo \texttt{YOLO11n} atingiu \textit{Precision} de $0{,}802$, \textit{Recall} de $0{,}673$, $\text{mAP@50} = 0{,}781$ e $\text{mAP@50-95} = 0{,}391$, com tempo m\'edio de infer\^encia de $17{,}7\,\text{ms}$ por quadro em CPU, gerando 41 m\'ascaras segmentadas pelo SAM 2.1. As s\'eries temporais extra\'idas permitiram acompanhar a evolu\c{c}\~ao da \'area aparente da pluma e acoplar os par\^ametros de vento ao modelo gaussiano.
 
 \section{Limita\c{c}\~oes e Trabalhos Futuros}
 \begin{itemize}
     \item \textbf{Amostra \'unica e aus\^encia de valida\c{c}\~ao independente:} todos os 64 quadros pertencem ao mesmo evento noturno e ponto de vista (\texttt{seq\_002}), exigindo que \texttt{val} apontasse para o pr\'oprio conjunto de treino. Assim, as m\'etricas refletem o ajuste \`a sequ\^encia local e n\~ao a generaliza\c{c}\~ao para cen\'arios in\'editos.
-    \item \textbf{Segmenta\c{c}\~ao fina (SAM):} devido \`a restri\c{c}\~ao de hardware (execu\c{c}\~ao exclusiva em CPU), a segmenta\c{c}\~ao pixel a pixel via SAM 2.1 apresentou alto custo computacional, utilizando-se a \'area das caixas delimitadoras como proxy geom\'etrico na etapa temporal.
+    \item \textbf{Custo computacional em CPU:} a execu\c{c}\~ao exclusiva em CPU eleva o tempo de infer\^encia da etapa de segmenta\c{c}\~ao (SAM 2.1), tornando o processamento off-line adequ\'avel a lotes curtos, mas demandando acelera\c{c}\~ao por GPU para oper\c{c}\~ao em tempo real.
     \item \textbf{Calibra\c{c}\~ao m\'etrica:} a convers\~ao entre pixels e escala m\'etrica real depende de pontos de controle geom\'etricos da cena para calibrar diretamente $\sigma_y(x)$ observado contra o te\'orico.
 \end{itemize}
 

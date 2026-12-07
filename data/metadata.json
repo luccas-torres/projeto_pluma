@@ -1,0 +1,32 @@
+{
+  "dataset_version": "v1.0",
+  "plume_definition": "Emissao visivel continua originada de chamine ou fonte localizada; exclui nuvens baixas, neblina difusa e sombras.",
+  "sequences": [
+    {
+      "sequence_id": "seq_002",
+      "location_id": "loc_rb_quarta_ponte",
+      "location_name": "Quarta Ponte",
+      "address": "Av. Amadeo Barbosa, Rio Branco - AC",
+      "source_description": "Incendio com fumaca ao lado da Quarta Ponte, Rio Branco - AC (snapinsta-1796647853431.mp4)",
+      "capture_date": "2025-03-31",
+      "start_time_local": "2025-03-31T20:00:00-05:00",
+      "start_time_utc": "2025-04-01T01:00:00Z",
+      "timezone": "America/Rio_Branco",
+      "video_path": "data/raw/snapinsta-1796647853431.mp4",
+      "latitude": -9.974,
+      "longitude": -67.807,
+      "location_uncertainty_m": 250,
+      "camera_model": "desconhecido_web",
+      "resolution_wh": [
+        720,
+        1280
+      ],
+      "fps": 30,
+      "duration_s": 63.67,
+      "capture_conditions": "Captura noturna com iluminacao artificial e chamas; local estimado pela Quarta Ponte (Av. Amadeo Barbosa, Rio Branco - AC)",
+      "contains_plume": true,
+      "is_hard_negative": false,
+      "calibration_px_per_m": null
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+experiment:
+  id: "pluma_v1"
+  seed: 42
+  output_dir: "outputs/pluma_v1"
+
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  metadata_file: "data/metadata.json"
+  frame_interval_s: 1.0
+  target_resolution: [1280, 720]
+  split_ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  group_by_fields: ["sequence_id", "location_id", "capture_date"]
+
+super_resolution:
+  enabled: true
+  scale: 2
+  method: "esrgan_or_bicubic"
+  model_weights: ""
+
+yolo:
+  model_variant: "yolo11n.pt"
+  dataset_yaml: "data/processed/yolo_dataset/data.yaml"
+  imgsz: 640
+  epochs: 80
+  batch: 16
+  conf_threshold: 0.25
+  iou_threshold: 0.45
+  augmentations:
+    hsv_h: 0.015
+    hsv_s: 0.5
+    hsv_v: 0.4
+    degrees: 5.0
+    translate: 0.1
+    scale: 0.3
+    fliplr: 0.5
+    flipud: 0.0
+
+sam:
+  model_variant: "sam2.1_b.pt"
+  min_mask_area_px: 64
+
+tracking:
+  max_centroid_dist_px: 120.0
+  min_iou: 0.10
+  max_gap_frames: 5
+
+era5:
+  dataset: "reanalysis-era5-single-levels"
+  variables:
+    - "10m_u_component_of_wind"
+    - "10m_v_component_of_wind"
+    - "2m_temperature"
+    - "total_precipitation"
+  level_description: "surface_10m_wind_2m_temp"
+  spatial_resolution_deg: 0.25
+  temporal_resolution_h: 1
+  extraction_method: "bilinear_space_linear_time"
+
+gaussian_plume:
+  emission_rate_g_s: 100.0
+  stack_height_m: 30.0
+  plume_rise_m: 10.0
+  stability_class: "D"
+  x_max_m: 1500.0
+  y_max_m: 400.0
+  z_max_m: 150.0

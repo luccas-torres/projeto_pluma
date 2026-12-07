@@ -1,0 +1,32 @@
+{
+  "dataset_version": "v1.0",
+  "plume_definition": "Emissao visivel continua originada de chamine ou fonte localizada; exclui nuvens baixas, neblina difusa e sombras.",
+  "sequences": [
+    {
+      "sequence_id": "seq_001",
+      "location_id": "loc_sjc_001",
+      "source_description": "Registro em IMG_5739.MOV (avaliar visualmente se contem pluma ou estrutura semelhante)",
+      "capture_date": "2025-11-11",
+      "start_time_local": "2025-11-11T16:24:13-03:00",
+      "start_time_utc": "2025-11-11T19:24:13Z",
+      "timezone": "America/Sao_Paulo",
+      "video_path": "data/raw/IMG_5739.MOV",
+      "latitude": -23.1635,
+      "longitude": -45.7936,
+      "altitude_m": 320.375,
+      "location_uncertainty_m": 65.97,
+      "camera_rotation_deg": -90,
+      "camera_model": "Apple iPhone XR (iOS 18.5)",
+      "resolution_wh": [
+        1920,
+        1080
+      ],
+      "fps": 29.97,
+      "duration_s": 5.47,
+      "capture_conditions": "HEVC 1080p, rotacao Display Matrix -90 deg (vertical); verificar iluminacao, fundo e presenca de pluma",
+      "contains_plume": true,
+      "is_hard_negative": false,
+      "calibration_px_per_m": null
+    }
+  ]
+}
