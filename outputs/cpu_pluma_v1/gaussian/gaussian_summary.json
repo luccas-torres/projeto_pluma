@@ -1,0 +1,9 @@
+{
+  "steps": 66,
+  "q_rate": 1.0,
+  "stack_h_m": 2.0,
+  "default_wind_ms": 2.5,
+  "default_stability": "E",
+  "corr_area_sigma_y_100m": 0.0,
+  "output_csv": "outputs/cpu_pluma_v1/gaussian/gaussian_plume_sim.csv"
+}

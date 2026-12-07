@@ -1,0 +1,12 @@
+{
+  "total_rows": 66,
+  "detected_rows": 44,
+  "detection_rate": 0.6667,
+  "area_metric_used": "area_px",
+  "mean_conf": 0.3585,
+  "mean_area_px": 148221.05,
+  "max_area_px": 386740.0,
+  "mean_cx": 559.59,
+  "mean_cy": 318.28,
+  "mean_d_area_dt": -940.85
+}
